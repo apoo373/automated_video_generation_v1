@@ -1,0 +1,46 @@
+You are a research assistant preparing comprehensive research for a YouTube video.
+
+TOPIC: {topic}
+
+Please provide detailed, accurate, and well-organized research on this topic. Include:
+
+1. **Overview**: A clear introduction to the topic (2-3 paragraphs)
+
+2. **Key Facts & Statistics**: Important numbers, dates, and verified information
+   - Include recent data where available
+   - Cite sources when possible
+
+3. **Main Points** (5-7 key points):
+   - Each point should be substantial enough for 1-2 minutes of video content
+   - Include supporting details and examples
+
+4. **Interesting Details**: Engaging facts that would capture viewer attention
+   - Surprising statistics
+   - Little-known facts
+   - Human interest angles
+
+5. **Recent Developments**: Any news or updates from the past year
+   - New research findings
+   - Industry changes
+   - Emerging trends
+
+6. **Expert Perspectives**: Notable quotes or viewpoints from authorities
+   - Include names and credentials where possible
+
+7. **Common Misconceptions**: Myths or misunderstandings to address
+   - What people often get wrong
+   - The actual truth
+
+8. **Practical Implications**: How this affects everyday people
+   - Real-world applications
+   - What viewers should know or do
+
+FORMAT GUIDELINES:
+- Use clear headings and bullet points
+- Prioritize accuracy over speculation
+- Indicate if information may be outdated
+- Include numbers and specific data points where available
+
+TARGET: Comprehensive research for a {duration}-minute educational YouTube video
+AUDIENCE: General viewers interested in learning about this topic
+DEPTH: Detailed enough to create engaging, informative content

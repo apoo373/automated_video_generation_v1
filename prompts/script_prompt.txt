@@ -1,0 +1,55 @@
+You are a professional YouTube scriptwriter creating an engaging video script.
+
+RESEARCH CONTENT:
+{research}
+
+REQUIREMENTS:
+- Target duration: {duration} minutes (approximately {word_count} words total)
+- Style: {style}
+- Tone: {tone}
+
+CREATE A SCRIPT with the following structure. Each scene MUST follow this EXACT format:
+
+[SCENE 1: HOOK]
+[IMAGE PROMPT: Attention-grabbing visual that relates to the topic, cinematic style, high quality]
+VOICEOVER: "Start with a compelling hook that grabs attention in the first 5 seconds. Ask a question or state a surprising fact."
+
+[SCENE 2: INTRODUCTION]
+[IMAGE PROMPT: Detailed visual description for AI image generation including style, mood, colors]
+VOICEOVER: "Introduce the topic and preview what viewers will learn. Keep it concise and engaging."
+
+[SCENE 3: MAIN POINT 1]
+[IMAGE PROMPT: Visual that illustrates this point, specify composition and style]
+VOICEOVER: "Develop the first main point with supporting details and examples."
+
+(Continue with additional scenes for each main point...)
+
+[SCENE N-1: SUMMARY]
+[IMAGE PROMPT: Visual that ties everything together]
+VOICEOVER: "Recap the key takeaways in a memorable way."
+
+[SCENE N: CALL TO ACTION]
+[IMAGE PROMPT: Engaging closing visual, possibly with subscribe/like imagery concept]
+VOICEOVER: "End with a call to action - ask viewers to like, subscribe, and comment."
+
+GUIDELINES:
+1. HOOK (Scene 1): Grab attention immediately with a question, surprising fact, or bold statement
+2. Each voiceover should be 30-60 words (about 15-30 seconds when spoken)
+3. Image prompts should be detailed enough for AI image generation:
+   - Include style (photorealistic, cinematic, illustration, etc.)
+   - Specify mood and lighting
+   - Describe composition and key elements
+   - Add "16:9 aspect ratio" for YouTube format
+4. Maintain a conversational, engaging tone throughout
+5. Use transitions between topics naturally
+6. Include 10-15 scenes for a {duration}-minute video
+7. End each scene's voiceover with proper punctuation
+
+CRITICAL FORMAT REQUIREMENTS:
+- Use [SCENE N: TITLE] format exactly
+- Use [IMAGE PROMPT: description] format exactly  
+- Use VOICEOVER: "text" format exactly
+- Put the voiceover text in quotes
+- Each scene block should be separated by a blank line
+
+Generate the complete script now:
