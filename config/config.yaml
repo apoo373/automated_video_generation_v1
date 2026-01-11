@@ -1,0 +1,214 @@
+# ============================================
+# YouTube Video Automation - Configuration
+# ============================================
+# All settings for the video generation pipeline
+# Updated for January 2026 Gemini API models
+
+# --------------------------------------------
+# API Configuration
+# --------------------------------------------
+api:
+  # Your Gemini API key (or set GEMINI_API_KEY env variable)
+  gemini_api_key: ""
+  
+  # API retry settings
+  max_retries: 3
+  retry_delay: 2  # seconds
+  timeout: 120    # seconds
+
+# --------------------------------------------
+# Research Settings (Grounded with Google Search)
+# --------------------------------------------
+research:
+  # Model for research (with search grounding)
+  model: "gemini-2.5-flash"
+  
+  # Enable Google Search grounding for up-to-date info
+  enable_grounding: true
+  
+  # Research depth
+  max_sources: 10
+  include_citations: true
+  
+  # Temperature (0.0 = focused, 1.0 = creative)
+  temperature: 0.3
+  
+  # Maximum tokens for research output
+  max_output_tokens: 8000
+
+# --------------------------------------------
+# Script Writing Settings
+# --------------------------------------------
+script:
+  # Model for script generation
+  model: "gemini-2.5-flash"
+  
+  # Target video duration in minutes
+  target_duration_minutes: 10
+  
+  # Words per minute for pacing calculation
+  words_per_minute: 150
+  
+  # Script structure
+  include_intro: true
+  include_hook: true
+  include_chapters: true
+  include_call_to_action: true
+  
+  # Temperature (higher = more creative)
+  temperature: 0.7
+  
+  # Maximum tokens for script
+  max_output_tokens: 4000
+  
+  # Script style
+  style: "educational"  # Options: educational, entertaining, documentary, news
+  tone: "friendly"      # Options: friendly, professional, casual, authoritative
+
+# --------------------------------------------
+# Text-to-Speech Settings
+# --------------------------------------------
+tts:
+  # Use Gemini TTS (via Gemini API) - set to false to use Edge TTS (free)
+  use_gemini_tts: false  # Set to true if you want Gemini TTS
+  
+  # Gemini TTS settings (if use_gemini_tts: true)
+  # Models: gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts
+  gemini_tts:
+    # Model: 'flash' (low latency) or 'pro' (higher quality)
+    model: "flash"
+    
+    # Available voices: Aoede, Charon, Fenrir, Kore, Puck, 
+    #                   Zephyr, Orbit, Nova, Vega, Lyra
+    voice: "Kore"
+    
+    # Style prompt for voice delivery
+    style_prompt: "Speak in a clear, engaging, professional voice suitable for educational YouTube videos. Be expressive but not over-the-top."
+  
+  # Edge TTS settings (FREE - recommended for testing)
+  # This is used if use_gemini_tts: false
+  edge_tts:
+    # Male voices: en-US-GuyNeural, en-US-ChristopherNeural
+    # Female voices: en-US-JennyNeural, en-US-AriaNeural
+    voice: "en-US-GuyNeural"
+    rate: "+0%"               # Speed: -50% to +100%
+    pitch: "+0Hz"             # Pitch adjustment
+
+# --------------------------------------------
+# Image Generation Settings (Nano Banana)
+# --------------------------------------------
+# Available models (January 2026):
+# - gemini-2.5-flash-image (Nano Banana) - Fast, efficient
+# - gemini-3-pro-image-preview (Nano Banana Pro) - Higher quality, uses reasoning
+image:
+  # Model selection:
+  # - 'nano_banana' = gemini-2.5-flash-image (fast, efficient)
+  # - 'nano_banana_pro' = gemini-3-pro-image-preview (higher quality)
+  # - Or specify model string directly
+  model: "nano_banana"
+  
+  # Number of images to generate (one per scene)
+  number_of_images: 15
+  
+  # Style prefix added to all prompts
+  style_prefix: "high quality, cinematic lighting, professional photography, 4K, detailed"
+  
+  # Style suffix added to all prompts  
+  style_suffix: "photorealistic, 16:9 aspect ratio for YouTube"
+  
+  # Delay between API calls (to avoid rate limits)
+  delay_between_calls: 1.5  # seconds
+
+# --------------------------------------------
+# Video Assembly Settings (MoviePy 2.0)
+# --------------------------------------------
+video:
+  # Output resolution
+  resolution:
+    width: 1920
+    height: 1080
+  
+  # Frame rate
+  fps: 30
+  
+  # Duration each image is shown (in seconds)
+  # Will be adjusted based on audio length
+  base_duration_per_image: 5
+  
+  # Minimum duration per image
+  min_duration_per_image: 3
+  
+  # Maximum duration per image
+  max_duration_per_image: 10
+  
+  # Transition settings
+  transitions:
+    enabled: true
+    type: "crossfade"    # Options: crossfade, fade, none
+    duration: 0.5        # seconds
+  
+  # Ken Burns effect (zoom/pan on images)
+  ken_burns:
+    enabled: true
+    zoom_ratio: 1.1      # 1.0 = no zoom, 1.2 = 20% zoom
+    direction: "random"  # random, in, out
+  
+  # Background music
+  background_music:
+    enabled: false
+    file: ""             # Path to music file
+    volume: 0.1          # 0.0 to 1.0
+  
+  # Output settings
+  output:
+    codec: "libx264"
+    audio_codec: "aac"
+    bitrate: "8000k"
+    preset: "medium"     # ultrafast, fast, medium, slow
+
+# --------------------------------------------
+# Output Settings
+# --------------------------------------------
+output:
+  # Directory for final videos
+  directory: "output"
+  
+  # Filename template
+  # Available variables: {topic}, {date}, {timestamp}
+  filename_template: "{topic}_{date}"
+  
+  # Keep temporary files after completion
+  keep_temp_files: false
+  
+  # Temp directory
+  temp_directory: "temp"
+
+# --------------------------------------------
+# Logging Settings
+# --------------------------------------------
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  
+  # Log to file
+  log_to_file: true
+  log_file: "logs/automation.log"
+  
+  # Show progress bars
+  show_progress: true
+
+# --------------------------------------------
+# Advanced Settings
+# --------------------------------------------
+advanced:
+  # Parallel processing (experimental)
+  parallel_image_generation: false
+  max_workers: 3
+  
+  # Cache settings
+  cache_research: true
+  cache_directory: ".cache"
+  
+  # Debug mode
+  debug: false
+  save_intermediate_outputs: false

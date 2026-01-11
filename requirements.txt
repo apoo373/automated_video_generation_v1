@@ -1,0 +1,37 @@
+# YouTube Video Automation - Dependencies
+# Install with: pip install -r requirements.txt
+
+# Google Generative AI SDK (unified for Gemini + Image + TTS)
+google-genai>=1.0.0
+
+# Text-to-Speech
+edge-tts>=6.1.0                    # Free Microsoft TTS (primary)
+google-cloud-texttospeech>=2.16.0  # Optional: Google Cloud TTS
+
+# Video Processing (MoviePy 2.0+)
+moviepy>=2.0.0
+
+# Image Processing
+Pillow>=10.0.0
+
+# Audio Processing
+pydub>=0.25.1
+
+# Configuration
+PyYAML>=6.0.1
+
+# CLI and Progress
+click>=8.0.0
+rich>=13.0.0
+tqdm>=4.65.0
+
+# Logging
+loguru>=0.7.0
+
+# Utilities
+requests>=2.28.0
+python-dotenv>=1.0.0
+
+# Optional: For better async support
+aiohttp>=3.8.0
+aiofiles>=23.0.0

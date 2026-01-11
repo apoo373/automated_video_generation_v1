@@ -1,0 +1,133 @@
+2026-01-11 18:22:09,383 | INFO     | youtube_automation | Pipeline initialized
+2026-01-11 18:22:09,384 | INFO     | youtube_automation | ============================================================
+2026-01-11 18:22:09,384 | INFO     | youtube_automation | STARTING VIDEO GENERATION
+2026-01-11 18:22:09,384 | INFO     | youtube_automation | Topic: Test Topic
+2026-01-11 18:22:09,384 | INFO     | youtube_automation | ============================================================
+2026-01-11 18:22:09,384 | INFO     | youtube_automation | [1/5] Starting: Research
+2026-01-11 18:22:09,384 | INFO     | youtube_automation | ✓ Completed: Research (34 chars)
+2026-01-11 18:22:09,384 | INFO     | youtube_automation | [2/5] Starting: Script Generation
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | Parsed 4 scenes from script
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | ✓ Completed: Script Generation (4 scenes)
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | [3/5] Starting: Audio Generation
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | [DRY RUN] Skipping audio generation
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | ✓ Completed: Audio Generation (0:00 total)
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | [4/5] Starting: Image Generation
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | [DRY RUN] Skipping image generation
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | ✓ Completed: Image Generation (4 images)
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | [5/5] Starting: Video Assembly
+2026-01-11 18:22:09,385 | INFO     | youtube_automation | [DRY RUN] Skipping video assembly
+2026-01-11 18:22:09,386 | INFO     | youtube_automation | Would save to: output/Test_Topic_20260111.mp4
+2026-01-11 18:22:09,386 | INFO     | youtube_automation | ✓ Completed: Video Assembly (Test_Topic_20260111.mp4)
+2026-01-11 18:22:09,386 | ERROR    | youtube_automation | Pipeline failed: cannot access local variable 'output_filename' where it is not associated with a value
+18:52:56 | INFO     | Pipeline initialized
+18:52:56 | INFO     | ============================================================
+18:52:56 | INFO     | STARTING VIDEO GENERATION
+18:52:56 | INFO     | Topic: Test Topic
+18:52:56 | INFO     | ============================================================
+18:52:56 | INFO     | [1/5] Starting: Research
+18:52:56 | INFO     | ✓ Completed: Research (34 chars)
+18:52:56 | INFO     | [2/5] Starting: Script Generation
+18:52:56 | INFO     | Parsed 4 scenes from script
+18:52:56 | INFO     | ✓ Completed: Script Generation (4 scenes)
+18:52:56 | INFO     | [3/5] Starting: Audio Generation
+18:52:56 | INFO     | [DRY RUN] Skipping audio generation
+18:52:56 | INFO     | ✓ Completed: Audio Generation (0:00 total)
+18:52:56 | INFO     | [4/5] Starting: Image Generation
+18:52:56 | INFO     | [DRY RUN] Skipping image generation
+18:52:56 | INFO     | ✓ Completed: Image Generation (4 images)
+18:52:56 | INFO     | [5/5] Starting: Video Assembly
+18:52:56 | INFO     | [DRY RUN] Skipping video assembly
+18:52:56 | INFO     | Would save to: output/Test_Topic_20260111.mp4
+18:52:56 | INFO     | ✓ Completed: Video Assembly (Test_Topic_20260111.mp4)
+18:52:56 | INFO     | ============================================================
+18:52:56 | INFO     | VIDEO GENERATION COMPLETE!
+18:52:56 | INFO     | Topic: Test Topic
+18:52:56 | INFO     | Scenes: 4
+18:52:56 | INFO     | Duration: 0:00
+18:52:56 | INFO     | ============================================================
+18:53:35 | INFO     | Pipeline initialized
+18:53:35 | INFO     | ============================================================
+18:53:35 | INFO     | STARTING VIDEO GENERATION
+18:53:35 | INFO     | Topic: Electric Vehicles in 2026
+18:53:35 | INFO     | ============================================================
+18:53:35 | INFO     | [1/5] Starting: Research
+18:53:35 | INFO     | Researcher initialized with model: gemini-2.5-flash
+18:53:35 | INFO     | Google Search grounding enabled
+18:53:35 | INFO     | Researching topic: Electric Vehicles in 2026
+18:54:09 | INFO     | Research complete: 2246 words, 16 sources
+18:54:09 | INFO     | ✓ Completed: Research (14838 chars)
+18:54:09 | INFO     | [2/5] Starting: Script Generation
+18:54:09 | INFO     | ScriptWriter initialized with model: gemini-2.5-flash
+18:54:09 | INFO     | Generating script for: Electric Vehicles in 2026
+18:54:27 | INFO     | Script generated: 14 scenes, 332 words, ~2.2 min
+18:54:27 | INFO     | Parsed 14 scenes from script
+18:54:27 | INFO     | ✓ Completed: Script Generation (14 scenes)
+18:54:27 | INFO     | [3/5] Starting: Audio Generation
+18:54:27 | INFO     | Using Edge TTS with voice: en-US-GuyNeural
+18:54:27 | INFO     | Generating audio for 14 scenes using Edge TTS...
+18:54:28 | WARNING  | pydub not available, estimating duration from file size
+18:54:28 | INFO     |   Scene 1/14: 3.5s
+18:54:29 | WARNING  | pydub not available, estimating duration from file size
+18:54:29 | INFO     |   Scene 2/14: 2.6s
+18:54:30 | WARNING  | pydub not available, estimating duration from file size
+18:54:30 | INFO     |   Scene 3/14: 2.9s
+18:54:31 | WARNING  | pydub not available, estimating duration from file size
+18:54:31 | INFO     |   Scene 4/14: 2.1s
+18:54:33 | WARNING  | pydub not available, estimating duration from file size
+18:54:33 | INFO     |   Scene 5/14: 7.7s
+18:54:34 | WARNING  | pydub not available, estimating duration from file size
+18:54:34 | INFO     |   Scene 6/14: 0.6s
+18:54:35 | WARNING  | pydub not available, estimating duration from file size
+18:54:35 | INFO     |   Scene 7/14: 5.1s
+18:54:37 | WARNING  | pydub not available, estimating duration from file size
+18:54:37 | INFO     |   Scene 8/14: 3.8s
+18:54:38 | WARNING  | pydub not available, estimating duration from file size
+18:54:38 | INFO     |   Scene 9/14: 7.4s
+18:54:40 | WARNING  | pydub not available, estimating duration from file size
+18:54:40 | INFO     |   Scene 10/14: 7.9s
+18:54:41 | WARNING  | pydub not available, estimating duration from file size
+18:54:41 | INFO     |   Scene 11/14: 4.0s
+18:54:42 | WARNING  | pydub not available, estimating duration from file size
+18:54:42 | INFO     |   Scene 12/14: 0.6s
+18:54:43 | WARNING  | pydub not available, estimating duration from file size
+18:54:43 | INFO     |   Scene 13/14: 2.1s
+18:54:45 | WARNING  | pydub not available, estimating duration from file size
+18:54:45 | INFO     |   Scene 14/14: 5.7s
+18:54:45 | INFO     | Total audio duration: 56.0s (0.9 min)
+18:54:45 | INFO     | ✓ Completed: Audio Generation (0:55 total)
+18:54:45 | INFO     | [4/5] Starting: Image Generation
+18:54:45 | INFO     | ImageGenerator initialized with model: gemini-2.5-flash-image
+18:54:45 | INFO     | Generating 14 images using gemini-2.5-flash-image...
+18:54:53 | INFO     |   Scene 1/14: ✓ Generated
+18:55:07 | INFO     |   Scene 2/14: ✓ Generated
+18:55:19 | INFO     |   Scene 3/14: ✓ Generated
+18:55:28 | INFO     |   Scene 4/14: ✓ Generated
+18:55:38 | INFO     |   Scene 5/14: ✓ Generated
+18:55:41 | WARNING  | Image generation attempt 1 failed: 'NoneType' object is not iterable
+18:55:52 | INFO     |   Scene 6/14: ✓ Generated
+18:56:31 | INFO     |   Scene 7/14: ✓ Generated
+18:56:41 | INFO     |   Scene 8/14: ✓ Generated
+18:56:50 | INFO     |   Scene 9/14: ✓ Generated
+18:56:59 | INFO     |   Scene 10/14: ✓ Generated
+18:57:09 | INFO     |   Scene 11/14: ✓ Generated
+18:57:19 | INFO     |   Scene 12/14: ✓ Generated
+18:57:29 | INFO     |   Scene 13/14: ✓ Generated
+18:57:38 | INFO     |   Scene 14/14: ✓ Generated
+18:57:38 | INFO     | Image generation complete: 14/14 successful
+18:57:38 | INFO     | ✓ Completed: Image Generation (14 images)
+18:57:38 | INFO     | [5/5] Starting: Video Assembly
+18:57:38 | INFO     | VideoAssembler initialized: 1920x1080@30fps
+18:57:38 | INFO     | Assembling video from 14 scenes...
+18:57:39 | INFO     | Total duration: 149.2s (2.5 min)
+18:57:39 | INFO     | Applying 0.5s crossfade transitions...
+18:57:39 | INFO     | Rendering video to output/Electric_Vehicles_in_2026_20260111.mp4...
+19:01:00 | INFO     | ✓ Video saved: output/Electric_Vehicles_in_2026_20260111.mp4
+19:01:00 | INFO     |   Size: 136.7 MB
+19:01:00 | INFO     | ✓ Completed: Video Assembly (Electric_Vehicles_in_2026_20260111.mp4)
+19:01:00 | INFO     | ============================================================
+19:01:00 | INFO     | VIDEO GENERATION COMPLETE!
+19:01:00 | INFO     | Topic: Electric Vehicles in 2026
+19:01:00 | INFO     | Scenes: 14
+19:01:00 | INFO     | Duration: 0:55
+19:01:00 | INFO     | Output: output/Electric_Vehicles_in_2026_20260111.mp4
+19:01:00 | INFO     | ============================================================
