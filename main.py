@@ -47,6 +47,8 @@ class SceneData:
     title: str
     voiceover: str
     image_prompt: str
+    visual_type: str = "illustration"
+    audio_mood: str = "neutral"
     audio_file: Optional[Path] = None
     image_file: Optional[Path] = None
     duration: float = 0.0
@@ -72,7 +74,8 @@ class VideoPipeline:
         """Initialize the pipeline with configuration."""
         self.config = config
         self.logger = setup_logging(config)
-        self.dirs = ensure_directories(config)
+        # Directories are now initialized per-run in run()
+        self.dirs = {} 
         
         self.logger.info("Pipeline initialized")
     
@@ -91,6 +94,10 @@ class VideoPipeline:
         self.logger.info("STARTING VIDEO GENERATION")
         self.logger.info(f"Topic: {topic}")
         self.logger.info("=" * 60)
+        
+        # Initialize project-specific directories
+        self.dirs = ensure_directories(self.config, topic)
+        self.logger.info(f"Project directory: {self.dirs['project']}")
         
         # Initialize project
         project = ProjectData(
@@ -129,6 +136,8 @@ class VideoPipeline:
                         title=s.title,
                         voiceover=s.voiceover,
                         image_prompt=s.image_prompt,
+                        visual_type=getattr(s, 'visual_type', 'illustration'),
+                        audio_mood=getattr(s, 'audio_mood', 'neutral'),
                         duration=s.duration_estimate
                     )
                     for s in script.scenes

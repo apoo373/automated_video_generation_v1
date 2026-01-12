@@ -78,16 +78,18 @@ TOPIC: {topic}
 
 Please provide detailed, accurate, and well-organized research on this topic. Include:
 
-1. **Overview**: A clear introduction to the topic
-2. **Key Facts**: Important statistics, dates, and verified information
-3. **Main Points**: 5-7 key points that should be covered
-4. **Interesting Details**: Engaging facts that would interest viewers
-5. **Recent Developments**: Any recent news or updates (if applicable)
-6. **Expert Opinions**: Notable quotes or perspectives from experts
-7. **Common Misconceptions**: Any myths that should be addressed
-
-Format your research in a clear, organized manner that will help create an engaging video script.
-Focus on accuracy and cite your sources where possible.
+80: 
+81: 1. **Overview**: A clear introduction to the topic
+82: 2. **Key Facts**: Important statistics, dates, and verified information
+83: 3. **Main Points**: 5-7 key points that should be covered
+84: 4. **Interesting Details**: Engaging facts that would interest viewers
+85: 5. **Recent Developments**: Any recent news or updates (if applicable)
+86: 6. **Expert Opinions**: Notable quotes or perspectives from experts
+87: 7. **Common Misconceptions**: Any myths that should be addressed
+88: 8. **Visual Data Points**: List 3-4 specific statistics or trends that would look good as a chart or graph (e.g., "EV Sales 2020-2025", "Market Share by Company").
+89: 
+90: Format your research in a clear, organized manner that will help create an engaging video script.
+91: Focus on accuracy and cite your sources where possible.
 
 TARGET AUDIENCE: General YouTube audience interested in learning
 TONE: Educational but engaging

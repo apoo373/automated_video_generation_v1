@@ -116,13 +116,14 @@ class TTSGenerator:
         self.pitch = edge_config.get('pitch', '+0Hz')
         self.logger.info(f"Using Edge TTS with voice: {self.voice}")
     
-    def generate_audio(self, text: str, output_path: Path) -> AudioSegment:
+    def generate_audio(self, text: str, output_path: Path, mood: str = 'neutral') -> AudioSegment:
         """
         Generate audio from text.
         
         Args:
             text: Text to convert to speech
             output_path: Path for output audio file
+            mood: Audio mood (excited, serious, calm, neutral)
             
         Returns:
             AudioSegment with file path and duration
@@ -131,15 +132,24 @@ class TTSGenerator:
         output_path.parent.mkdir(parents=True, exist_ok=True)
         
         if self.tts_engine == 'gemini':
-            return self._generate_gemini_tts(text, output_path)
+            return self._generate_gemini_tts(text, output_path, mood)
         else:
-            return self._generate_edge_tts(text, output_path)
+            return self._generate_edge_tts(text, output_path, mood)
     
-    def _generate_gemini_tts(self, text: str, output_path: Path) -> AudioSegment:
+    def _generate_gemini_tts(self, text: str, output_path: Path, mood: str = 'neutral') -> AudioSegment:
         """Generate audio using Gemini TTS."""
         try:
+            # Adjust prompt based on mood
+            mood_prompt = self.style_prompt
+            if mood == 'excited':
+                mood_prompt = "Speak in an energetic, fast-paced, and enthusiastic voice."
+            elif mood == 'serious':
+                mood_prompt = "Speak in a deep, slow, and serious tone suitable for dramatic moments."
+            elif mood == 'calm':
+                mood_prompt = "Speak in a soft, soothing, and relaxed voice."
+                
             # Construct the prompt with style instructions
-            prompt = f"{self.style_prompt}\n\nText to speak:\n{text}"
+            prompt = f"{mood_prompt}\n\nText to speak:\n{text}"
             
             # Configure speech generation
             response = self.client.models.generate_content(
@@ -200,7 +210,7 @@ class TTSGenerator:
             self.logger.warning(f"Gemini TTS failed: {e}, falling back to Edge TTS")
             return self._generate_edge_tts(text, output_path)
     
-    def _generate_edge_tts(self, text: str, output_path: Path) -> AudioSegment:
+    def _generate_edge_tts(self, text: str, output_path: Path, mood: str = 'neutral') -> AudioSegment:
         """Generate audio using Edge TTS (free)."""
         try:
             import edge_tts
@@ -209,12 +219,26 @@ class TTSGenerator:
         
         output_path = output_path.with_suffix('.mp3')
         
+        # Adjust settings based on mood
+        rate = self.rate
+        pitch = self.pitch
+        
+        if mood == 'excited':
+            rate = '+10%'
+            pitch = '+2Hz'
+        elif mood == 'serious':
+            rate = '-5%'
+            pitch = '-2Hz'
+        elif mood == 'calm':
+            rate = '-5%'
+            pitch = '-0Hz'
+            
         async def _generate():
             communicate = edge_tts.Communicate(
                 text=text,
                 voice=self.voice,
-                rate=self.rate,
-                pitch=self.pitch
+                rate=rate,
+                pitch=pitch
             )
             await communicate.save(str(output_path))
         
@@ -277,8 +301,10 @@ class TTSGenerator:
             # Handle both dict and object scenes
             if hasattr(scene, 'voiceover'):
                 voiceover = scene.voiceover
+                mood = getattr(scene, 'audio_mood', 'neutral')
             else:
                 voiceover = scene.get('voiceover', scene.get('voiceover_text', ''))
+                mood = scene.get('audio_mood', 'neutral')
             
             if not voiceover:
                 self.logger.warning(f"Scene {i} has no voiceover text")
@@ -287,7 +313,7 @@ class TTSGenerator:
             output_path = self.temp_dir / f"{output_prefix}_{i:03d}.mp3"
             
             try:
-                segment = self.generate_audio(voiceover, output_path)
+                segment = self.generate_audio(voiceover, output_path, mood=mood)
                 audio_segments.append(segment)
                 total_duration += segment.duration
                 

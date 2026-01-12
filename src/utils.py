@@ -183,6 +183,14 @@ def generate_output_filename(topic: str, config: Dict[str, Any]) -> str:
     
     return filename
 
+def get_project_directory(config: Dict[str, Any], topic: str) -> Path:
+     """Return base project directory for a given run (helper for other modules)."""
+     # Note: In a real run, this is handled by ensure_directories.
+     # This helper is checks where it WOULD go.
+     output_config = config.get('output', {})
+     base_output_dir = Path(output_config.get('directory', 'projects'))
+     return base_output_dir
+
 
 def format_duration(seconds: float) -> str:
     """
@@ -218,23 +226,36 @@ def estimate_word_count(duration_minutes: float, wpm: int = 150) -> int:
     return int(duration_minutes * wpm)
 
 
-def ensure_directories(config: Dict[str, Any]) -> Dict[str, Path]:
+def ensure_directories(config: Dict[str, Any], topic: str = "default") -> Dict[str, Path]:
     """
-    Ensure all required directories exist.
+    Ensure all required directories exist, creating a unique project folder.
     
     Args:
         config: Configuration dictionary
+        topic: Video topic (used for project folder naming)
         
     Returns:
         Dictionary of directory paths
     """
     output_config = config.get('output', {})
+    base_output_dir = Path(output_config.get('directory', 'projects'))
     
+    # Create valid project name from topic and timestamp
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    project_slug = sanitize_filename(topic)
+    project_dir_name = f"{project_slug}_{timestamp}"
+    
+    project_path = base_output_dir / project_dir_name
+    
+    # Define directory structure
     dirs = {
-        'output': Path(output_config.get('directory', 'output')),
-        'temp': Path(output_config.get('temp_directory', 'temp')),
+        'project': project_path,
+        'output': project_path,  # Final output goes here
+        'audio': project_path / 'audio',
+        'images': project_path / 'images',
         'logs': Path('logs'),
         'cache': Path(config.get('advanced', {}).get('cache_directory', '.cache')),
+        'temp': project_path / 'temp' # Temp files within project folder
     }
     
     for name, path in dirs.items():

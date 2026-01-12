@@ -131,3 +131,110 @@
 19:01:00 | INFO     | Duration: 0:55
 19:01:00 | INFO     | Output: output/Electric_Vehicles_in_2026_20260111.mp4
 19:01:00 | INFO     | ============================================================
+23:25:06 | INFO     | Pipeline initialized
+23:25:06 | INFO     | ============================================================
+23:25:06 | INFO     | STARTING VIDEO GENERATION
+23:25:06 | INFO     | Topic: Rise of AI
+23:25:06 | INFO     | ============================================================
+23:25:06 | INFO     | Project directory: output/Rise_of_AI_20260112_232506
+23:25:06 | INFO     | [1/5] Starting: Research
+23:25:06 | INFO     | Researcher initialized with model: gemini-2.5-flash
+23:25:06 | INFO     | Google Search grounding enabled
+23:25:06 | INFO     | Researching topic: Rise of AI
+23:25:33 | INFO     | Research complete: 2277 words, 16 sources
+23:25:33 | INFO     | ✓ Completed: Research (15548 chars)
+23:25:33 | INFO     | [2/5] Starting: Script Generation
+23:25:33 | INFO     | ScriptWriter initialized with model: gemini-2.5-flash
+23:25:33 | INFO     | Generating script for: Rise of AI
+23:25:53 | ERROR    | Script generation failed: Unterminated string starting at: line 48 column 23 (char 4429)
+23:25:53 | ERROR    | Pipeline failed: Unterminated string starting at: line 48 column 23 (char 4429)
+00:30:51 | INFO     | Pipeline initialized
+00:30:51 | INFO     | ============================================================
+00:30:51 | INFO     | STARTING VIDEO GENERATION
+00:30:51 | INFO     | Topic: Rise of AI
+00:30:51 | INFO     | ============================================================
+00:30:51 | INFO     | Project directory: projects/Rise_of_AI_20260113_003051
+00:30:51 | INFO     | [1/5] Starting: Research
+00:30:51 | INFO     | Researcher initialized with model: gemini-3-pro-preview
+00:30:51 | INFO     | Google Search grounding enabled
+00:30:51 | INFO     | Researching topic: Rise of AI
+00:31:40 | INFO     | Research complete: 1351 words, 16 sources
+00:31:40 | INFO     | ✓ Completed: Research (8726 chars)
+00:31:40 | INFO     | [2/5] Starting: Script Generation
+00:31:40 | INFO     | DEBUG: Raw script_config: {'model': 'gemini-3-pro-preview', 'target_duration_minutes': 5, 'words_per_minute': 150, 'temperature': 0.7, 'max_output_tokens': 8192, 'style': 'educational', 'tone': 'engaging'}
+00:31:40 | INFO     | ScriptWriter initialized with model: gemini-3-pro-preview
+00:31:40 | INFO     | Generating script for: Rise of AI
+00:32:20 | INFO     | Script generated: 15 scenes, 632 words, ~4.2 min
+00:32:20 | INFO     | Parsed 15 scenes from script
+00:32:20 | INFO     | ✓ Completed: Script Generation (15 scenes)
+00:32:20 | INFO     | [3/5] Starting: Audio Generation
+00:32:20 | INFO     | Using Edge TTS with voice: en-US-GuyNeural
+00:32:20 | INFO     | Generating audio for 15 scenes using Edge TTS...
+00:32:22 | WARNING  | pydub not available, estimating duration from file size
+00:32:22 | INFO     |   Scene 1/15: 4.4s
+00:32:23 | WARNING  | pydub not available, estimating duration from file size
+00:32:23 | INFO     |   Scene 2/15: 6.1s
+00:32:25 | WARNING  | pydub not available, estimating duration from file size
+00:32:25 | INFO     |   Scene 3/15: 4.3s
+00:32:26 | WARNING  | pydub not available, estimating duration from file size
+00:32:26 | INFO     |   Scene 4/15: 7.7s
+00:32:28 | WARNING  | pydub not available, estimating duration from file size
+00:32:28 | INFO     |   Scene 5/15: 7.6s
+00:32:30 | WARNING  | pydub not available, estimating duration from file size
+00:32:30 | INFO     |   Scene 6/15: 6.2s
+00:32:32 | WARNING  | pydub not available, estimating duration from file size
+00:32:32 | INFO     |   Scene 7/15: 6.4s
+00:32:33 | WARNING  | pydub not available, estimating duration from file size
+00:32:34 | INFO     |   Scene 8/15: 9.5s
+00:32:35 | WARNING  | pydub not available, estimating duration from file size
+00:32:35 | INFO     |   Scene 9/15: 7.0s
+00:32:37 | WARNING  | pydub not available, estimating duration from file size
+00:32:37 | INFO     |   Scene 10/15: 7.1s
+00:32:39 | WARNING  | pydub not available, estimating duration from file size
+00:32:39 | INFO     |   Scene 11/15: 6.0s
+00:32:41 | WARNING  | pydub not available, estimating duration from file size
+00:32:41 | INFO     |   Scene 12/15: 5.9s
+00:32:42 | WARNING  | pydub not available, estimating duration from file size
+00:32:42 | INFO     |   Scene 13/15: 5.8s
+00:32:43 | WARNING  | pydub not available, estimating duration from file size
+00:32:43 | INFO     |   Scene 14/15: 4.7s
+00:32:44 | WARNING  | pydub not available, estimating duration from file size
+00:32:44 | INFO     |   Scene 15/15: 3.3s
+00:32:44 | INFO     | Total audio duration: 92.1s (1.5 min)
+00:32:44 | INFO     | ✓ Completed: Audio Generation (1:32 total)
+00:32:44 | INFO     | [4/5] Starting: Image Generation
+00:32:44 | INFO     | ImageGenerator initialized with model: gemini-2.5-flash-image
+00:32:44 | INFO     | Generating 15 images using gemini-2.5-flash-image...
+00:32:53 | INFO     |   Scene 1/15: ✓ Generated
+00:33:04 | INFO     |   Scene 2/15: ✓ Generated
+00:33:14 | INFO     |   Scene 3/15: ✓ Generated
+00:33:23 | INFO     |   Scene 4/15: ✓ Generated
+00:33:33 | INFO     |   Scene 5/15: ✓ Generated
+00:33:45 | INFO     |   Scene 6/15: ✓ Generated
+00:33:55 | INFO     |   Scene 7/15: ✓ Generated
+00:34:07 | INFO     |   Scene 8/15: ✓ Generated
+00:34:16 | INFO     |   Scene 9/15: ✓ Generated
+00:34:25 | INFO     |   Scene 10/15: ✓ Generated
+00:34:34 | INFO     |   Scene 11/15: ✓ Generated
+00:34:45 | INFO     |   Scene 12/15: ✓ Generated
+00:34:56 | INFO     |   Scene 13/15: ✓ Generated
+00:35:07 | INFO     |   Scene 14/15: ✓ Generated
+00:35:17 | INFO     |   Scene 15/15: ✓ Generated
+00:35:17 | INFO     | Image generation complete: 15/15 successful
+00:35:17 | INFO     | ✓ Completed: Image Generation (15 images)
+00:35:17 | INFO     | [5/5] Starting: Video Assembly
+00:35:17 | INFO     | VideoAssembler initialized: 1920x1080@30fps
+00:35:17 | INFO     | Assembling video from 15 scenes...
+00:35:18 | INFO     | Total duration: 245.6s (4.1 min)
+00:35:18 | INFO     | Applying 0.5s crossfade transitions...
+00:35:18 | INFO     | Rendering video to projects/Rise_of_AI_20260113.mp4...
+00:40:55 | INFO     | ✓ Video saved: projects/Rise_of_AI_20260113.mp4
+00:40:55 | INFO     |   Size: 228.8 MB
+00:40:55 | INFO     | ✓ Completed: Video Assembly (Rise_of_AI_20260113.mp4)
+00:40:55 | INFO     | ============================================================
+00:40:55 | INFO     | VIDEO GENERATION COMPLETE!
+00:40:55 | INFO     | Topic: Rise of AI
+00:40:55 | INFO     | Scenes: 15
+00:40:55 | INFO     | Duration: 1:32
+00:40:55 | INFO     | Output: projects/Rise_of_AI_20260113.mp4
+00:40:55 | INFO     | ============================================================

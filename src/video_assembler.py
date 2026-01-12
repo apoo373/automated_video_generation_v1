@@ -25,6 +25,7 @@ from moviepy import (
 )
 from PIL import Image
 import numpy as np
+from tqdm import tqdm
 
 
 class VideoAssembler:
@@ -241,8 +242,12 @@ class VideoAssembler:
         clips = []
         total_duration = 0
         
-        for i, scene in enumerate(scenes, 1):
+        # Use tqdm for progress bar
+        pbar = tqdm(enumerate(scenes, 1), total=len(scenes), unit="scene", desc="Assembling Video")
+        
+        for i, scene in pbar:
             self.logger.debug(f"Processing scene {i}/{len(scenes)}")
+            pbar.set_postfix({"status": f"Scene {i}"})
             
             # Get file paths
             image_file = scene.get('image_file')

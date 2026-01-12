@@ -85,18 +85,31 @@ class ImageGenerator:
         
         self.logger.info(f"ImageGenerator initialized with model: {self.model}")
     
-    def _enhance_prompt(self, prompt: str) -> str:
+    def _enhance_prompt(self, prompt: str, visual_type: str = 'illustration') -> str:
         """
-        Enhance image prompt with style prefixes/suffixes.
+        Enhance image prompt based on visual type.
         
         Args:
             prompt: Original prompt
+            visual_type: Type of visual (chart, real_photo, illustration, text_overlay)
             
         Returns:
             Enhanced prompt
         """
         parts = []
         
+        # Style prefixes based on visual type
+        type_styles = {
+            'chart': 'digital infographic, data visualization, clean white background, vector art, business chart',
+            'real_photo': 'photorealistic, 4k, cinematic lighting, high detail, photography',
+            'illustration': 'digital art, vibrant colors, modern illustration style',
+            'text_overlay': 'minimalist background, clean design, negative space for text'
+        }
+        
+        # Add type-specific style
+        if visual_type in type_styles:
+            parts.append(type_styles[visual_type])
+            
         if self.style_prefix:
             parts.append(self.style_prefix)
         
@@ -108,6 +121,7 @@ class ImageGenerator:
         return ', '.join(filter(None, parts))
     
     def generate_image(self, prompt: str, output_path: Path, 
+                       visual_type: str = 'illustration',
                        retry_count: int = 3) -> Optional[GeneratedImage]:
         """
         Generate a single image from a prompt using Gemini Image (Nano Banana).
@@ -115,12 +129,13 @@ class ImageGenerator:
         Args:
             prompt: Image generation prompt
             output_path: Path to save the image
+            visual_type: Type of visual to generate
             retry_count: Number of retries on failure
             
         Returns:
             GeneratedImage object or None on failure
         """
-        enhanced_prompt = self._enhance_prompt(prompt)
+        enhanced_prompt = self._enhance_prompt(prompt, visual_type)
         output_path = Path(output_path)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         
@@ -261,8 +276,10 @@ class ImageGenerator:
             # Handle both dict and object scenes
             if hasattr(scene, 'image_prompt'):
                 prompt = scene.image_prompt
+                visual_type = getattr(scene, 'visual_type', 'illustration')
             else:
                 prompt = scene.get('image_prompt', '')
+                visual_type = scene.get('visual_type', 'illustration')
             
             if not prompt:
                 self.logger.warning(f"Scene {i} has no image prompt")
@@ -276,7 +293,7 @@ class ImageGenerator:
             output_path = self.temp_dir / f"{output_prefix}_{i:03d}.png"
             
             try:
-                image = self.generate_image(prompt, output_path)
+                image = self.generate_image(prompt, output_path, visual_type=visual_type)
                 
                 if image:
                     image.scene_number = i
